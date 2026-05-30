@@ -1,77 +1,103 @@
-'use client';
+"use client";
 
-import GSAPReveal from '@/components/GSAPReveal';
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { GSAPReveal } from "@/components/ui/GSAPReveal";
 
-export default function Skills() {
-  const categories = [
-    {
-      title: 'Frontend',
-      color: 'bg-[var(--blue)]',
-      skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript (ES2024)', 'Tailwind CSS', 'Framer Motion', 'HTML5 / CSS3', 'Vite']
-    },
-    {
-      title: 'Backend',
-      color: 'bg-[var(--purple)]',
-      skills: ['FastAPI', 'Python', 'Node.js', 'Express.js', 'REST APIs', 'Pydantic', 'SQLAlchemy']
-    },
-    {
-      title: 'AI & Machine Learning',
-      color: 'bg-[#a78bfa]',
-      skills: ['LangChain', 'LangGraph', 'RAG Architecture', 'pgvector', 'Gemini API', 'Groq', 'XAI / ML']
-    },
-    {
-      title: 'Databases',
-      color: 'bg-[#10b981]',
-      skills: ['PostgreSQL', 'MongoDB', 'MySQL', 'Alembic', 'Firebase']
-    },
-    {
-      title: 'DevOps & Cloud',
-      color: 'bg-[#f59e0b]',
-      skills: ['Docker', 'AWS', 'Git', 'GitHub Actions', 'Postman', 'VS Code', 'Figma']
-    }
-  ];
+interface SkillCategory {
+  title: string;
+  icon: string;
+  skills: string[];
+  accent?: string;
+}
 
+const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    title: "Frontend",
+    icon: "◆",
+    skills: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML5", "CSS3"],
+    accent: "from-blue-500/20 to-cyan-500/20",
+  },
+  {
+    title: "Backend",
+    icon: "⬡",
+    skills: ["Python", "FastAPI", "Node.js", "Express.js", "REST APIs"],
+    accent: "from-emerald-500/20 to-green-500/20",
+  },
+  {
+    title: "Databases",
+    icon: "◈",
+    skills: ["PostgreSQL", "MongoDB", "MySQL", "SQLite"],
+    accent: "from-orange-500/20 to-amber-500/20",
+  },
+  {
+    title: "DevOps & Cloud",
+    icon: "△",
+    skills: ["Docker", "Git", "GitHub", "AWS", "Vercel"],
+    accent: "from-purple-500/20 to-violet-500/20",
+  },
+  {
+    title: "AI & ML",
+    icon: "◎",
+    skills: ["LangChain", "LangGraph", "NLP", "RAG", "OCR", "XGBoost", "SHAP"],
+    accent: "from-pink-500/20 to-rose-500/20",
+  },
+  {
+    title: "Tools",
+    icon: "⊞",
+    skills: ["VS Code", "Postman", "Streamlit", "Jupyter", "Linux"],
+    accent: "from-yellow-500/20 to-orange-500/20",
+  },
+];
+
+export function Skills() {
   return (
-    <section id="skills" className="py-[120px] bg-[var(--bg2)] relative z-[2]">
-      <div className="max-w-[1160px] mx-auto px-10">
-        
-        <GSAPReveal>
-          <div className="text-[0.68rem] font-bold tracking-[0.16em] uppercase text-[var(--blue)] mb-3">Expertise</div>
-          <h2 className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-extrabold tracking-[-0.025em] leading-[1.15] mb-4 font-sans">
-            Technical Arsenal
-          </h2>
-          <p className="text-[0.95rem] text-[var(--dim)] max-w-[560px] leading-[1.7]">
-            A curated stack of modern technologies — chosen for performance, scalability, and developer experience.
-          </p>
-        </GSAPReveal>
+    <section id="skills" className="relative py-28">
+      <div className="section-container">
+        <SectionHeading
+          label="// Skills"
+          title="Technologies & tools"
+          description="A curated stack built through real-world projects and production engineering."
+        />
 
-        <div className="mt-[60px] space-y-12">
-          {categories.map((category, idx) => (
-            <GSAPReveal key={idx} delay={0.1}>
-              <div>
-                <div className="flex items-center gap-3 mb-5 font-mono text-[0.7rem] text-[var(--blue)] tracking-[0.15em] uppercase">
-                  {category.title}
-                  <div className="flex-1 h-[1px] bg-[var(--border)]"></div>
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                  <GSAPReveal stagger className="flex flex-wrap gap-2.5">
-                    {category.skills.map((skill, i) => (
-                      <div 
-                        key={i} 
-                        className="reveal-item flex items-center gap-2 px-4 py-2 bg-[var(--surface)] border border-[var(--border)] rounded-lg text-[0.8rem] text-[var(--dim)] font-medium transition-all duration-250 hover:border-[var(--blue)] hover:text-white hover:bg-[rgba(79,142,247,0.06)] hover:-translate-y-0.5 cursor-default"
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {SKILL_CATEGORIES.map((category, idx) => (
+            <GSAPReveal key={category.title} delay={idx * 0.05}>
+              <div className="group relative p-6 rounded-xl bg-bg-surface border border-border hover:border-border-light transition-all duration-300 h-full">
+                {/* Subtle gradient overlay on hover */}
+                <div
+                  className={`absolute inset-0 rounded-xl bg-gradient-to-br ${category.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                />
+
+                <div className="relative">
+                  {/* Header */}
+                  <div className="flex items-center gap-3 mb-5">
+                    <span className="text-lg text-accent">{category.icon}</span>
+                    <h3 className="text-h3 text-sm font-semibold uppercase tracking-wider text-text-secondary">
+                      {category.title}
+                    </h3>
+                  </div>
+
+                  {/* Skill Tags */}
+                  <div className="flex flex-wrap gap-2">
+                    {category.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="px-3 py-1.5 text-sm rounded-lg bg-bg/60 border border-border text-text-primary font-medium"
                       >
-                        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${category.color}`}></span>
                         {skill}
-                      </div>
+                      </span>
                     ))}
-                  </GSAPReveal>
+                  </div>
                 </div>
               </div>
             </GSAPReveal>
           ))}
         </div>
-        
       </div>
+
+      {/* Section divider */}
+      <div className="section-divider mt-28" />
     </section>
   );
 }

@@ -1,37 +1,74 @@
-'use client';
+"use client";
 
-import GSAPReveal from '@/components/GSAPReveal';
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { GSAPReveal } from "@/components/ui/GSAPReveal";
 
-export default function Education() {
+export function Education() {
   return (
-    <section id="education" className="py-[80px] pb-[100px] bg-[var(--bg2)] relative z-[2]">
-      <div className="max-w-[1160px] mx-auto px-10">
-        
-        <GSAPReveal>
-          <div className="text-[0.68rem] font-bold tracking-[0.16em] uppercase text-[var(--blue)] mb-3">Education</div>
-          <h2 className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-extrabold tracking-[-0.025em] leading-[1.15] mb-4 font-sans">
-            Academic Foundation
-          </h2>
-        </GSAPReveal>
+    <section id="education" className="relative py-28">
+      <div className="section-container">
+        <SectionHeading
+          label="// Education"
+          title="Academic background"
+        />
 
-        <div className="mt-[50px]">
-          <GSAPReveal delay={0.2}>
-            <div className="glass hover:border-[var(--blue)] transition-colors duration-300 rounded-2xl p-10 flex flex-col md:flex-row justify-between items-center gap-10">
-              <div className="text-center md:text-left">
-                <div className="font-sans text-[1.2rem] font-extrabold mb-1.5">B.E. Computer Engineering</div>
-                <div className="text-[0.9rem] text-[var(--blue)] font-semibold mb-1">Ajeenkya DY Patil School of Engineering</div>
-                <div className="text-[0.8rem] text-[var(--dim)]">Pune, Maharashtra, India</div>
+        <GSAPReveal stagger={0.1}>
+          <div className="relative p-6 md:p-8 rounded-xl bg-bg-surface border border-border hover:border-border-light transition-colors duration-300 max-w-2xl">
+            {/* Accent bar */}
+            <div className="absolute top-0 left-0 w-1 h-full rounded-l-xl bg-gradient-to-b from-accent to-accent-purple" />
+
+            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+              <div>
+                <h3 className="text-h3">B.E. Computer Engineering</h3>
+                <p className="text-body text-text-secondary mt-1">
+                  Ajeenkya DY Patil School of Engineering
+                </p>
+                <p className="text-caption mt-1">Pune, Maharashtra</p>
               </div>
-              <div className="text-center md:text-right shrink-0">
-                <div className="font-sans text-[2.2rem] font-extrabold gradient-text leading-none">9.3</div>
-                <div className="text-[0.72rem] text-[var(--dim)] mt-1 tracking-[0.06em]">CGPA</div>
-                <div className="text-[0.8rem] text-[var(--dim)] mt-2 font-mono">2023 — 2027</div>
+
+              <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
+                <span className="px-3 py-1 rounded-md bg-accent/10 border border-accent/20 text-xs font-medium text-accent">
+                  2023 — 2027
+                </span>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-h2 gradient-text font-bold">
+                    9.3
+                  </span>
+                  <span className="text-caption">CGPA</span>
+                </div>
               </div>
             </div>
-          </GSAPReveal>
-        </div>
-        
+
+            {/* Coursework highlights */}
+            <div className="mt-6 pt-4 border-t border-border">
+              <p className="text-xs text-text-muted uppercase tracking-wider mb-3">
+                Relevant Coursework
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  "Data Structures & Algorithms",
+                  "Database Management Systems",
+                  "Operating Systems",
+                  "Computer Networks",
+                  "Machine Learning",
+                  "Web Development",
+                  "Software Engineering",
+                ].map((course) => (
+                  <span
+                    key={course}
+                    className="px-3 py-1 text-xs rounded-md bg-bg-surface-light border border-border text-text-muted"
+                  >
+                    {course}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </GSAPReveal>
       </div>
+
+      {/* Section divider */}
+      <div className="section-divider mt-28" />
     </section>
   );
 }

@@ -1,69 +1,105 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import GSAPReveal from '@/components/GSAPReveal';
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { GSAPReveal } from "@/components/ui/GSAPReveal";
 
-export default function Achievements() {
-  const achievements = [
-    {
-      icon: '🏆',
-      title: '1st Place — MindSpark Project Expo',
-      sub: 'Secured first place at MindSpark, the flagship technical competition, for exceptional project innovation and engineering excellence.',
-      year: 'COMPETITION WINNER',
-    },
-    {
-      icon: '📄',
-      title: 'IEEE AIC 2025 — Research Publication',
-      sub: 'Published research paper on Smart Traffic Light Control System Using Ultrasonic Sensors at the prestigious IEEE AIC 2025 conference.',
-      year: 'RESEARCH · 2025',
-    },
-    {
-      icon: '🎓',
-      title: 'NPTEL — Python for Data Science',
-      sub: 'Completed NPTEL certification from IIT Madras in Python for Data Science, demonstrating excellence in data-driven programming fundamentals.',
-      year: 'IIT MADRAS · NPTEL',
-    },
-    {
-      icon: '🤖',
-      title: 'NPTEL — NLP & Computer Vision',
-      sub: 'Completed NPTEL certification from IIT Guwahati in Natural Language Processing and Computer Vision, covering core AI/ML methodologies.',
-      year: 'IIT GUWAHATI · NPTEL',
-    }
-  ];
+interface Achievement {
+  title: string;
+  organization: string;
+  description: string;
+  type: "research" | "award" | "certification";
+  icon: string;
+}
 
+const ACHIEVEMENTS: Achievement[] = [
+  {
+    title: "IEEE AIC 2025 Research Paper",
+    organization: "IEEE Conference",
+    description:
+      "Published research paper at the IEEE Artificial Intelligence Conference 2025, demonstrating academic contribution to the AI research community.",
+    type: "research",
+    icon: "📄",
+  },
+  {
+    title: "1st Place — MindSpark Project Expo",
+    organization: "MindSpark",
+    description:
+      "Won first place at MindSpark Project Expo for demonstrating exceptional project engineering, innovation, and technical execution.",
+    type: "award",
+    icon: "🏆",
+  },
+  {
+    title: "Python for Data Science",
+    organization: "NPTEL — IIT Madras",
+    description:
+      "Completed NPTEL certification from IIT Madras covering Python programming, data analysis, and data science fundamentals.",
+    type: "certification",
+    icon: "🎓",
+  },
+  {
+    title: "NLP & Computer Vision",
+    organization: "NPTEL — IIT Guwahati",
+    description:
+      "Completed NPTEL certification from IIT Guwahati covering Natural Language Processing and Computer Vision techniques.",
+    type: "certification",
+    icon: "🎓",
+  },
+];
+
+const TYPE_STYLES = {
+  research: "border-accent/30 bg-accent/5",
+  award: "border-amber-500/30 bg-amber-500/5",
+  certification: "border-emerald-500/30 bg-emerald-500/5",
+};
+
+const TYPE_LABELS = {
+  research: "Research",
+  award: "Award",
+  certification: "Certification",
+};
+
+export function Achievements() {
   return (
-    <section id="achievements" className="py-[120px] relative z-[2]">
-      <div className="max-w-[1160px] mx-auto px-10">
-        
-        <GSAPReveal>
-          <div className="text-[0.68rem] font-bold tracking-[0.16em] uppercase text-[var(--blue)] mb-3">Recognition</div>
-          <h2 className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-extrabold tracking-[-0.025em] leading-[1.15] mb-4 font-sans">
-            Achievements
-          </h2>
-          <p className="text-[0.95rem] text-[var(--dim)] max-w-[560px] leading-[1.7]">
-            Research publications, competition victories, and certifications from premier institutions.
-          </p>
-        </GSAPReveal>
+    <section id="achievements" className="relative py-28">
+      <div className="section-container">
+        <SectionHeading
+          label="// Achievements"
+          title="Recognition & certifications"
+        />
 
-        <GSAPReveal stagger className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-[60px]">
-          {achievements.map((ach, i) => (
-            <motion.div 
-              key={i}
-              whileHover={{ y: -3, borderColor: 'var(--purple2)' }}
-              className="reveal-item bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-7 relative overflow-hidden transition-colors"
-            >
-              <div className="absolute top-0 right-0 w-[120px] h-[120px] rounded-full bg-[var(--glow2)] translate-x-[40px] -translate-y-[40px]"></div>
-              <div className="text-3xl mb-3.5 relative z-10">{ach.icon}</div>
-              <div className="font-sans text-[0.95rem] font-bold mb-1.5 relative z-10">{ach.title}</div>
-              <p className="text-[0.78rem] text-[var(--dim)] leading-[1.6] relative z-10">{ach.sub}</p>
-              <span className="block font-mono text-[0.65rem] text-[var(--purple2)] tracking-[0.1em] mt-3 relative z-10">
-                {ach.year}
-              </span>
-            </motion.div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {ACHIEVEMENTS.map((achievement, idx) => (
+            <GSAPReveal key={achievement.title} delay={idx * 0.08}>
+              <div className="group relative p-6 rounded-xl bg-bg-surface border border-border hover:border-border-light transition-colors duration-300 h-full">
+                {/* Type badge */}
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-2xl">{achievement.icon}</span>
+                  <span
+                    className={`px-3 py-1 text-xs font-medium rounded-full border ${
+                      TYPE_STYLES[achievement.type]
+                    }`}
+                  >
+                    {TYPE_LABELS[achievement.type]}
+                  </span>
+                </div>
+
+                <h3 className="text-h3 text-base font-semibold mb-1">
+                  {achievement.title}
+                </h3>
+                <p className="text-mono text-accent text-xs mb-3">
+                  {achievement.organization}
+                </p>
+                <p className="text-body text-text-secondary text-sm leading-relaxed">
+                  {achievement.description}
+                </p>
+              </div>
+            </GSAPReveal>
           ))}
-        </GSAPReveal>
-
+        </div>
       </div>
+
+      {/* Section divider */}
+      <div className="section-divider mt-28" />
     </section>
   );
 }

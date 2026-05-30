@@ -1,102 +1,273 @@
 @import "tailwindcss";
 
-@theme {
-  --color-blue: #4f8ef7;
-  --color-blue2: #7ab2ff;
-  --color-purple: #8b5cf6;
-  --color-purple2: #a78bfa;
+/* ━━━ Design System Tokens ━━━ */
+@theme inline {
+  --color-bg: #0a0a0a;
+  --color-bg-surface: #111111;
+  --color-bg-surface-light: #1a1a1a;
+  --color-border: #222222;
+  --color-border-light: #2a2a2a;
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a0a0a0;
+  --color-text-muted: #666666;
+  --color-accent: #4d7cff;
+  --color-accent-purple: #7c5cfc;
+  --color-accent-glow: rgba(77, 124, 255, 0.15);
+  --color-accent-purple-glow: rgba(124, 92, 252, 0.1);
+
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
-@layer base {
-  :root {
-    --bg: #060608;
-    --bg2: #0c0c10;
-    --bg3: #111118;
-    --surface: #16161e;
-    --surface2: #1e1e28;
-    --border: #ffffff0f;
-    --border2: #ffffff1a;
-    --border3: #ffffff2a;
-    --white: #f0f0f0;
-    --dim: #8888a0;
-    --dim2: #5a5a72;
-    --blue: #4f8ef7;
-    --blue2: #7ab2ff;
-    --blue3: #1a3a6e;
-    --purple: #8b5cf6;
-    --purple2: #a78bfa;
-    --purple3: #2a1a4a;
-    --accent: #00d4ff;
-    --glow: rgba(79, 142, 247, 0.15);
-    --glow2: rgba(139, 92, 246, 0.12);
-  }
-
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  body {
-    background-color: var(--bg);
-    color: var(--white);
-    overflow-x: hidden;
-  }
+/* ━━━ Base ━━━ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@layer utilities {
-  .glass {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(12px);
-  }
-
-  .glass-strong {
-    background-color: var(--surface);
-    border: 1px solid var(--border2);
-    backdrop-filter: blur(16px);
-  }
-
-  .gradient-text {
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    background-image: linear-gradient(to bottom right, var(--blue), var(--purple2));
-  }
-
-  .glow-border {
-    position: relative;
-  }
-  
-  .glow-border::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    z-index: -10;
-    padding: 1px;
-    background: linear-gradient(to right, var(--blue), var(--purple2));
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    -webkit-mask-composite: xor;
-  }
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scrolling */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@media (pointer: fine) {
-  body {
-    cursor: none;
-  }
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
 }
 
-/* Scrollbar */
+/* ━━━ Selection ━━━ */
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* ━━━ Custom Scrollbar ━━━ */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
 }
+
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: var(--color-bg);
 }
+
 ::-webkit-scrollbar-thumb {
-  background: var(--blue3);
-  border-radius: 2px;
+  background: var(--color-border-light);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ━━━ Typography Scale ━━━ */
+.text-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.text-h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.text-h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.text-body-lg {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.text-caption {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+/* ━━━ Glass Effect ━━━ */
+.glass {
+  background: rgba(17, 17, 17, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+}
+
+.glass-light {
+  background: rgba(26, 26, 26, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border);
+}
+
+/* ━━━ Glow Accents ━━━ */
+.glow-accent {
+  box-shadow: 0 0 20px var(--color-accent-glow),
+              0 0 40px rgba(77, 124, 255, 0.05);
+}
+
+.glow-border {
+  border: 1px solid rgba(77, 124, 255, 0.2);
+  box-shadow: inset 0 0 20px rgba(77, 124, 255, 0.03);
+}
+
+/* ━━━ Gradient Text ━━━ */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ━━━ Section Container ━━━ */
+.section-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-container {
+    padding: 0 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-container {
+    padding: 0 4rem;
+  }
+}
+
+/* ━━━ Divider ━━━ */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-border-light) 50%,
+    transparent
+  );
+}
+
+/* ━━━ Floating Gradient Orbs (GPU-accelerated) ━━━ */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.orb-blue {
+  background: var(--color-accent);
+}
+
+.orb-purple {
+  background: var(--color-accent-purple);
+}
+
+/* ━━━ Dot Grid Background ━━━ */
+.dot-grid {
+  background-image: radial-gradient(
+    circle,
+    var(--color-border) 1px,
+    transparent 1px
+  );
+  background-size: 32px 32px;
+}
+
+/* ━━━ Keyframes ━━━ */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-indicator {
+  0% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: 0.4; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ━━━ Utility Animations ━━━ */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.animate-scroll-indicator {
+  animation: scroll-indicator 2s ease-in-out infinite;
+}
+
+/* ━━━ Focus Styles ━━━ */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ━━━ Smooth Transitions (default) ━━━ */
+a, button {
+  transition: color 0.2s ease, background-color 0.2s ease,
+              border-color 0.2s ease, opacity 0.2s ease;
 }

@@ -1,66 +1,96 @@
-'use client';
+"use client";
 
-import GSAPReveal from '@/components/GSAPReveal';
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { GSAPReveal } from "@/components/ui/GSAPReveal";
 
-export default function Experience() {
+const RESPONSIBILITIES = [
+  "Built FastAPI backend systems with scalable REST API architecture",
+  "Integrated frontend & backend workflows for production applications",
+  "Developed and deployed scalable APIs with structured validation",
+  "Worked on AI-enabled applications using LangChain & LangGraph",
+  "Implemented automation systems and data processing pipelines",
+  "Used Git, Docker, and AWS workflows for deployment",
+];
+
+const TECH_USED = [
+  "Python",
+  "FastAPI",
+  "LangChain",
+  "LangGraph",
+  "Docker",
+  "Git",
+  "AWS",
+  "REST APIs",
+];
+
+export function Experience() {
   return (
-    <section id="experience" className="py-[100px] bg-[var(--bg2)] relative z-[2]">
-      <div className="max-w-[1160px] mx-auto px-10">
-        
-        <GSAPReveal>
-          <div className="text-[0.68rem] font-bold tracking-[0.16em] uppercase text-[var(--blue)] mb-3">Experience</div>
-          <h2 className="text-[clamp(1.8rem,3.5vw,2.8rem)] font-extrabold tracking-[-0.025em] leading-[1.15] mb-4 font-sans">
-            Where I&apos;ve built
-          </h2>
-          <p className="text-[0.95rem] text-[var(--dim)] max-w-[560px] leading-[1.7]">
-            Real-world engineering experience across full stack development and AI-powered backend systems.
-          </p>
-        </GSAPReveal>
+    <section id="experience" className="relative py-28">
+      <div className="section-container">
+        <SectionHeading
+          label="// Experience"
+          title="Professional journey"
+        />
 
-        <div className="mt-[50px]">
-          <GSAPReveal delay={0.2}>
-            <div className="glass hover:border-[var(--blue)] transition-colors duration-300 rounded-2xl p-8 md:p-10 relative overflow-hidden group">
-              {/* Left Gradient Line */}
-              <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[var(--blue)] to-[var(--purple)]"></div>
-              
-              <div className="flex flex-col md:flex-row justify-between md:items-start mb-5 gap-3 md:gap-0">
+        {/* Timeline */}
+        <GSAPReveal className="relative" stagger={0.12}>
+          {/* Timeline line */}
+          <div className="absolute left-0 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-accent/40 via-border-light to-transparent" />
+
+          {/* Experience Entry */}
+          <div className="relative pl-8 md:pl-20">
+            {/* Timeline dot */}
+            <div className="absolute left-0 md:left-8 top-1 w-3 h-3 -translate-x-[6px] rounded-full bg-accent shadow-[0_0_12px_rgba(77,124,255,0.4)]" />
+
+            {/* Date badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-md bg-accent/10 border border-accent/20">
+              <span className="text-xs font-medium text-accent">
+                Feb 2026 — Apr 2026
+              </span>
+            </div>
+
+            {/* Content card */}
+            <div className="p-6 md:p-8 rounded-xl bg-bg-surface border border-border hover:border-border-light transition-colors duration-300">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
                 <div>
-                  <h3 className="font-sans text-[1.15rem] font-bold mb-1">Full Stack & Backend Engineering Intern</h3>
-                  <div className="text-[0.85rem] text-[var(--blue)] font-semibold">Innomatics Research Labs</div>
+                  <h3 className="text-h3">Full Stack / Backend Intern</h3>
+                  <p className="text-body text-accent mt-1">
+                    Innomatics Research Labs
+                  </p>
                 </div>
-                <div className="font-mono text-[0.72rem] text-[var(--dim)] px-2.5 py-1 border border-[var(--border)] rounded-full whitespace-nowrap w-fit">
-                  Feb 2026 – Apr 2026
-                </div>
+                <span className="text-caption text-text-muted shrink-0">
+                  Hyderabad, India
+                </span>
               </div>
-              
-              <ul className="flex flex-col gap-2 list-none">
-                {[
-                  'Architected and built production-ready <strong class="text-white">FastAPI</strong> backend systems with async endpoints and Pydantic validation',
-                  'Integrated frontend and backend workflows, establishing clean API contracts across React and FastAPI layers',
-                  'Developed scalable REST APIs with rate limiting, JWT authentication, and structured error handling',
-                  'Built AI-enabled applications leveraging <strong class="text-white">LangChain</strong> and <strong class="text-white">LangGraph</strong> for orchestrated agentic workflows',
-                  'Implemented automation systems using multi-agent state machines and deterministic LLM fallback pipelines',
-                  'Worked within Git-based team workflows, Docker containerization, and AWS deployment pipelines'
-                ].map((item, i) => (
-                  <li key={i} className="text-[0.88rem] text-[var(--dim)] pl-5 relative leading-[1.6]">
-                    <span className="absolute left-0 text-[var(--blue)] font-bold">›</span>
-                    <span dangerouslySetInnerHTML={{ __html: item }} />
+
+              {/* Responsibilities */}
+              <ul className="space-y-3 mb-6">
+                {RESPONSIBILITIES.map((item, i) => (
+                  <li key={i} className="flex items-start gap-3 text-body text-text-secondary">
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-accent/60 shrink-0" />
+                    {item}
                   </li>
                 ))}
               </ul>
-              
-              <div className="flex flex-wrap gap-1.5 mt-5">
-                {['FastAPI', 'Python', 'LangChain', 'LangGraph', 'React.js', 'Docker', 'AWS', 'Git', 'PostgreSQL'].map((tech, i) => (
-                  <span key={i} className="px-2.5 py-1 bg-[rgba(79,142,247,0.08)] border border-[rgba(79,142,247,0.2)] rounded-full text-[0.7rem] text-[var(--blue2)] font-medium font-mono">
+
+              {/* Tech used */}
+              <div className="flex flex-wrap gap-2 pt-4 border-t border-border">
+                {TECH_USED.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1 text-xs font-medium rounded-md bg-bg-surface-light border border-border text-text-muted"
+                  >
                     {tech}
                   </span>
                 ))}
               </div>
             </div>
-          </GSAPReveal>
-        </div>
-        
+          </div>
+        </GSAPReveal>
       </div>
+
+      {/* Section divider */}
+      <div className="section-divider mt-28" />
     </section>
   );
 }
